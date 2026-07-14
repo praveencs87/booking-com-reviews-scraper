@@ -1,0 +1,33 @@
+{
+    "title": "Booking.com Reviews Scraper Input",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "startUrls": {
+            "title": "Start URLs",
+            "type": "array",
+            "description": "List of Booking.com hotel URLs. (e.g. https://www.booking.com/hotel/fr/ritz-paris.html)",
+            "editor": "requestListSources",
+            "default": [{"url": "https://www.booking.com/hotel/fr/ritz-paris.html"}],
+            "prefill": [{"url": "https://www.booking.com/hotel/fr/ritz-paris.html"}]
+        },
+        "maxItems": {
+            "title": "Max Reviews per Hotel",
+            "type": "integer",
+            "description": "Maximum number of reviews to extract per hotel",
+            "editor": "number",
+            "minimum": 1,
+            "default": 100,
+            "prefill": 100
+        },
+        "proxyConfiguration": {
+            "title": "Proxy Configuration",
+            "type": "object",
+            "description": "Proxy settings. Datacenter or Residential proxies recommended.",
+            "editor": "proxy",
+            "default": { "useApifyProxy": true },
+            "prefill": { "useApifyProxy": true }
+        }
+    },
+    "required": ["startUrls"]
+}

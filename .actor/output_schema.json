@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Booking.com Reviews Output",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "dataset": {
+            "title": "Extracted Reviews",
+            "type": "string",
+            "description": "Dataset containing scraped hotel reviews",
+            "template": "default"
+        }
+    }
+}

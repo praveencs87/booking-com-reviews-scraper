@@ -1,0 +1,48 @@
+{
+    "actorSpecification": 1,
+    "name": "booking-com-reviews-scraper",
+    "title": "Booking.com Reviews Scraper",
+    "description": "Scrape customer reviews, ratings, and comments from Booking.com properties. Ideal for sentiment analysis and hospitality market research.",
+    "version": "1.0",
+    "isPublic": true,
+    "seoTitle": "Booking.com Reviews Scraper: Extract Hotel Reviews & Ratings",
+    "seoDescription": "Scrape Booking.com hotel reviews, customer ratings, positive/negative comments, and reviewer details. Perfect for sentiment analysis and competitor research.",
+    "categories": ["TRAVEL", "DATA_EXTRACTION"],
+    "defaultRunOptions": {
+        "build": "latest",
+        "timeoutSecs": 3600,
+        "memoryMbytes": 2048
+    },
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "dockerfile": "../Dockerfile",
+    "minMemoryMbytes": 1024,
+    "maxMemoryMbytes": 4096,
+    "pricingModel": "PAY_PER_EVENT",
+    "pricingEvents": [
+        {
+            "eventName": "apify-actor-start",
+            "pricePerEvent": 0.00005,
+            "description": "Charged once when Actor starts"
+        },
+        {
+            "eventName": "lead-extracted",
+            "pricePerEvent": 0.002,
+            "description": "Charged per review extracted"
+        }
+    ],
+    "storages": {
+        "dataset": {
+            "actorSpecification": 1,
+            "title": "Extracted Reviews Dataset",
+            "views": {
+                "overview": {
+                    "title": "Overview",
+                    "transformation": {
+                        "fields": ["hotelName", "reviewerName", "rating", "reviewTitle", "date"]
+                    }
+                }
+            }
+        }
+    }
+}
